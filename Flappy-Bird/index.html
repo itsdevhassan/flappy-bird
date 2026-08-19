@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Flappy Bird - Minimal Arcade">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>Flappy Bird</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="logo">Flappy</h1>
+      <div class="header-right">
+        <span class="level-badge" id="levelBadge">Lv 1</span>
+        <button id="muteBtn" class="icon-btn" aria-label="Toggle sound" title="Mute">
+          <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+          </svg>
+          <svg class="icon-mute hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best</span>
+          <span class="stat-value" id="highScore">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Level</span>
+          <span class="stat-value" id="level">1</span>
+        </div>
+      </div>
+
+      <div class="game-wrapper">
+        <div class="game-panel">
+          <canvas id="gameCanvas" width="400" height="600" aria-label="Flappy Bird"></canvas>
+
+          <div id="overlay" class="overlay">
+            <div class="overlay-content">
+              <div id="startScreen" class="screen active">
+                <h2 class="title">Flappy Bird</h2>
+                <p class="subtitle">Tap or Space to flap</p>
+                <button id="startBtn" class="btn primary">Play</button>
+                <p class="high-display">Best · <span id="overlayHigh">0</span></p>
+              </div>
+
+              <div id="readyScreen" class="screen">
+                <p class="get-ready">Ready</p>
+                <p class="tap-hint">Tap to start</p>
+              </div>
+
+              <div id="gameOverScreen" class="screen">
+                <h2 class="title over">Game Over</h2>
+                <p class="final-score"><span id="finalScore">0</span></p>
+                <p class="final-level">Level <span id="finalLevel">1</span></p>
+                <p class="new-high" id="newHigh" hidden>New best score</p>
+                <button id="restartBtn" class="btn primary">Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint">Tap · Space · Click</p>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
